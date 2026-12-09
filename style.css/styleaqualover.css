@@ -1,0 +1,374 @@
+
+/* =========================================
+   AQUALOVER - ESTILOS GENERALES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f7f7f5;
+    color: #202020;
+}
+
+.aqualover {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.encabezado-aqualover {
+    min-height: 440px;
+    padding: 65px 6% 80px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #f7f7f5 100%
+    );
+}
+
+.encabezado-aqualover img {
+    width: 155px;
+    height: auto;
+    margin-bottom: 55px;
+}
+
+.etiqueta {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #3b686f;
+    margin-bottom: 18px;
+}
+
+.encabezado-aqualover h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.1;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.encabezado-aqualover h1 span {
+    color: #00b69e;
+}
+
+.encabezado-aqualover > p:last-child {
+    max-width: 570px;
+    color: #707070;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   SECCIÓN DE ALIANZAS
+========================================= */
+
+.seccion-alianzas {
+    padding: 80px 6% 110px;
+    background: linear-gradient(
+        to bottom,
+        #d8f8f5 0%,
+        #a4fcfc 35%,
+        #d8f8f5 100%
+    );
+}
+
+.titulo-alianzas {
+    max-width: 1100px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.titulo-alianzas h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.titulo-alianzas > p:last-child {
+    color: #617476;
+    font-size: 14px;
+}
+
+/* =========================================
+   TARJETAS
+========================================= */
+
+.lista-beneficios {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.tarjeta-beneficio {
+    background: #ffffff;
+    border: 1px solid rgba(59, 104, 111, 0.10);
+    border-radius: 14px;
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.tarjeta-beneficio:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(37, 91, 93, 0.09);
+}
+
+/* =========================================
+   ENCABEZADO DE CADA TARJETA
+========================================= */
+
+.tarjeta-beneficio summary {
+    min-height: 125px;
+    padding: 22px;
+
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) 25px;
+    align-items: center;
+    gap: 20px;
+
+    list-style: none;
+    cursor: pointer;
+}
+
+.tarjeta-beneficio summary::-webkit-details-marker {
+    display: none;
+}
+
+/* ESPACIO PARA LOGOTIPOS */
+
+.logo-espacio {
+    width: 90px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f7f7f5;
+    border: 1px dashed #cbd9d7;
+    border-radius: 10px;
+
+    color: #9aa9a7;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* NOMBRE DEL ALIADO */
+
+.nombre-aliado span {
+    display: block;
+    color: #00b69e;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.nombre-aliado h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 5px;
+}
+
+.nombre-aliado p {
+    color: #858585;
+    font-size: 12px;
+}
+
+/* FLECHA */
+
+.flecha {
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #dce8e6;
+    border-radius: 50%;
+
+    color: #3b686f;
+    font-size: 17px;
+
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-beneficio[open] .flecha {
+    transform: rotate(45deg);
+    background: #00b69e;
+    color: white;
+    border-color: #00b69e;
+}
+
+/* =========================================
+   DETALLE DEL BENEFICIO
+========================================= */
+
+.detalle-beneficio {
+    padding: 0 25px 25px 132px;
+    animation: aparecer 0.3s ease;
+}
+
+.detalle-beneficio h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3b686f;
+    margin-bottom: 8px;
+}
+
+.detalle-beneficio p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #555555;
+}
+
+.detalle-beneficio .condiciones {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #929292;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.pie-aqualover {
+    min-height: 260px;
+    padding: 55px 6%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: #182326;
+    color: white;
+    text-align: center;
+}
+
+.pie-aqualover img {
+    width: 135px;
+    height: auto;
+    filter: brightness(0) invert(1);
+    margin-bottom: 22px;
+}
+
+.pie-aqualover p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.pie-aqualover span {
+    color: #9cf3f3;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   RESPONSIVE - CELULAR
+========================================= */
+
+@media (max-width: 768px) {
+
+    .encabezado-aqualover {
+        min-height: 390px;
+        padding: 45px 7% 60px;
+    }
+
+    .encabezado-aqualover img {
+        width: 125px;
+        margin-bottom: 45px;
+    }
+
+    .encabezado-aqualover h1 {
+        font-size: 42px;
+    }
+
+    .encabezado-aqualover > p:last-child {
+        font-size: 14px;
+    }
+
+    .seccion-alianzas {
+        padding: 65px 6% 75px;
+    }
+
+    .titulo-alianzas {
+        margin-bottom: 32px;
+    }
+
+    .lista-beneficios {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .tarjeta-beneficio summary {
+        min-height: 105px;
+        padding: 15px;
+        grid-template-columns: 72px minmax(0, 1fr) 22px;
+        gap: 13px;
+    }
+
+    .logo-espacio {
+        width: 72px;
+        height: 65px;
+        font-size: 9px;
+    }
+
+    .nombre-aliado h3 {
+        font-size: 14px;
+    }
+
+    .nombre-aliado p {
+        font-size: 11px;
+    }
+
+    .detalle-beneficio {
+        padding: 0 18px 22px 100px;
+    }
+
+    .detalle-beneficio p {
+        font-size: 12px;
+    }
+
+    .pie-aqualover {
+        min-height: 230px;
+        padding: 45px 6%;
+    }
+
+}
