@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel de colaboradores | Aqualover</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="colaborador.css">
+</head>
+
+<body>
+
+    <!-- VERIFICACIÓN DE ACCESO -->
+
+    <section id="acceso" class="acceso">
+        <div class="acceso-card">
+
+            <img src="../imagenes/Aqua Logo.png" alt="Óptica AQUA">
+
+            <span class="etiqueta">AQUALOVER BUSINESS</span>
+
+            <h1>Equipo AQUA</h1>
+
+            <p id="mensajeAcceso" role="status">
+                Verificando acceso...
+            </p>
+
+            <a href="login.html">Ir a iniciar sesión</a>
+
+        </div>
+    </section>
+
+    <!-- PANEL DEL COLABORADOR -->
+
+    <div id="panel" class="panel" hidden>
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="marca">
+                <img src="../imagenes/Aqua Logo.png" alt="Óptica AQUA">
+                <span>AQUALOVER BUSINESS</span>
+            </div>
+
+            <p class="menu-titulo">MI SUCURSAL</p>
+
+            <nav class="menu">
+
+                <button class="menu-btn activo" data-seccion="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    Resumen general
+                </button>
+
+                <button class="menu-btn" data-seccion="clientes">
+                    <i data-lucide="users"></i>
+                    Clientes VIP
+                </button>
+
+                <button class="menu-btn" data-seccion="canjes">
+                    <i data-lucide="gift"></i>
+                    Historial de canjes
+                </button>
+
+                <button class="menu-btn" data-seccion="estadisticas">
+                    <i data-lucide="chart-no-axes-column"></i>
+                    Mis estadísticas
+                </button>
+
+                <p class="menu-titulo">MI CUENTA</p>
+
+                <button class="menu-btn" data-seccion="perfil">
+                    <i data-lucide="user-round"></i>
+                    Mi perfil
+                </button>
+
+            </nav>
+
+            <div class="sidebar-inferior">
+
+                <a href="../Beneficios%20Aqualover.html" class="menu-btn">
+                    <i data-lucide="external-link"></i>
+                    Ver beneficios
+                </a>
+
+                <button id="cerrarSesion" class="menu-btn">
+                    <i data-lucide="log-out"></i>
+                    Cerrar sesión
+                </button>
+
+                <span>Óptica AQUA © 2026</span>
+
+            </div>
+
+        </aside>
+
+        <main class="contenido">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="barra-superior">
+
+                <button id="abrirMenu" class="btn-icono" type="button">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <span class="etiqueta" id="nombreSucursal">MI SUCURSAL</span>
+                    <h2 id="tituloPagina">Resumen general</h2>
+                </div>
+
+                <button id="abrirPerfil" class="perfil perfil-boton" type="button">
+
+                    <span class="perfil-icono">
+                        <img id="fotoPerfilCabecera" alt="" hidden>
+                        <i data-lucide="user-round" id="iconoPerfilCabecera"></i>
+                    </span>
+
+                    <span>
+                        <strong id="nombreColaborador">Colaborador</strong>
+                        <small id="puestoColaborador">Equipo AQUA</small>
+                    </span>
+
+                </button>
+
+            </header>
+
+            <div id="estadoPanel" role="status"></div>
+
+            <!-- RESUMEN GENERAL -->
+
+            <section id="dashboard" class="seccion">
+
+                <div class="bienvenida">
+
+                    <div>
+
+                        <span class="etiqueta">SOMOS EQUIPO AQUA</span>
+
+                        <h1 id="saludo">¡Bienvenido a Aqualover!</h1>
+
+                        <p>
+                            Hagamos crecer nuestra comunidad.
+                            Registra nuevos clientes y consulta
+                            la actividad de tu sucursal.
+                        </p>
+
+                        <button class="btn-blanco nuevo-cliente" type="button">
+                            <i data-lucide="user-plus"></i>
+                            Registrar cliente VIP
+                        </button>
+
+                    </div>
+
+                    <i class="bienvenida-icono" data-lucide="heart-handshake"></i>
+
+                </div>
+
+                <div class="indicadores">
+
+                    <article class="indicador">
+                        <div class="indicador-icono">
+                            <i data-lucide="calendar-days"></i>
+                        </div>
+                        <p>Mis registros de hoy</p>
+                        <h2 id="registrosHoy">—</h2>
+                        <small>Actividad diaria</small>
+                    </article>
+
+                    <article class="indicador">
+                        <div class="indicador-icono">
+                            <i data-lucide="chart-no-axes-column"></i>
+                        </div>
+                        <p>Mis registros del mes</p>
+                        <h2 id="registrosMes">—</h2>
+                        <small>Actividad mensual</small>
+                    </article>
+
+                    <article class="indicador">
+                        <div class="indicador-icono">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <p>Clientes de mi sucursal</p>
+                        <h2 id="totalClientes">—</h2>
+                        <small>Comunidad Aqualover</small>
+                    </article>
+
+                    <article class="indicador">
+                        <div class="indicador-icono">
+                            <i data-lucide="gift"></i>
+                        </div>
+                        <p>Beneficios canjeados</p>
+                        <h2 id="totalCanjes">—</h2>
+                        <small>Actividad de mi sucursal</small>
+                    </article>
+
+                </div>
+
+                <article class="card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Últimos registros</h3>
+                            <p>Clientes recientes de mi sucursal.</p>
+                        </div>
+
+                        <button class="btn-secundario" data-ir="clientes">
+                            Ver clientes
+                        </button>
+                    </div>
+
+                    <div class="tabla-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Fecha de registro</th>
+                                    <th>Membresía</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="ultimosClientes"></tbody>
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- CLIENTES VIP -->
+
+            <section id="clientes" class="seccion" hidden>
+
+                <div class="seccion-header">
+
+                    <div>
+                        <h1>Clientes VIP</h1>
+                        <p>Consulta los clientes de tu sucursal.</p>
+                    </div>
+
+                    <button class="btn-principal nuevo-cliente">
+                        <i data-lucide="user-plus"></i>
+                        Nuevo cliente
+                    </button>
+
+                </div>
+
+                <article class="card">
+
+                    <div class="filtros">
+                        <div class="buscador">
+                            <i data-lucide="search"></i>
+
+                            <input id="buscarCliente" type="search"
+                                placeholder="Buscar nombre, correo o teléfono...">
+                        </div>
+                    </div>
+
+                    <div class="tabla-scroll">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Teléfono</th>
+                                    <th>Correo</th>
+                                    <th>Registro</th>
+                                    <th>Membresía</th>
+                                    <th>Cuenta</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tablaClientes"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- HISTORIAL DE CANJES -->
+
+            <section id="canjes" class="seccion" hidden>
+
+                <div class="seccion-header">
+                    <div>
+                        <h1>Historial de canjes</h1>
+                        <p>Beneficios utilizados por los clientes de tu sucursal.</p>
+                    </div>
+                </div>
+
+                <article class="card">
+
+                    <div class="filtros">
+                        <div class="buscador">
+                            <i data-lucide="search"></i>
+                            <input id="buscarCanje" type="search"
+                                placeholder="Buscar cliente o establecimiento...">
+                        </div>
+                    </div>
+
+                    <div class="tabla-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Establecimiento</th>
+                                    <th>Fecha y hora</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tablaCanjes"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- ESTADÍSTICAS -->
+
+            <section id="estadisticas" class="seccion" hidden>
+
+                <div class="seccion-header">
+                    <div>
+                        <h1>Mis estadísticas</h1>
+                        <p>Consulta tu actividad dentro de AQUA.</p>
+                    </div>
+                </div>
+
+                <div class="graficas-grid">
+
+                    <article class="card">
+                        <h3>Mis registros</h3>
+                        <p>Últimos seis meses</p>
+
+                        <div class="grafica">
+                            <canvas id="graficaRegistros"></canvas>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <h3>Beneficios utilizados</h3>
+                        <p>Actividad de mi sucursal</p>
+
+                        <div class="grafica">
+                            <canvas id="graficaCanjes"></canvas>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- MI PERFIL -->
+
+            <section id="perfil" class="seccion" hidden>
+
+                <div class="seccion-header">
+                    <div>
+                        <h1>Mi perfil</h1>
+                        <p>Personaliza tu cuenta AQUA.</p>
+                    </div>
+                </div>
+
+                <article class="card tarjeta-mi-perfil">
+
+                    <form id="formMiPerfil">
+
+                        <div class="foto-edicion-perfil">
+
+                            <img id="vistaFotoPerfil"
+                                alt="Mi fotografía" hidden>
+
+                            <label for="archivoFotoPerfil">
+                                Cambiar fotografía
+                            </label>
+
+                            <input type="file" id="archivoFotoPerfil"
+                                accept="image/jpeg,image/png,image/webp">
+
+                            <small>JPG, PNG o WebP. Máximo 2 MB.</small>
+
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div>
+                                <label for="miNombre">Nombre</label>
+                                <input id="miNombre" maxlength="100" required>
+                            </div>
+
+                            <div>
+                                <label for="misApellidos">Apellidos</label>
+                                <input id="misApellidos" maxlength="150">
+                            </div>
+
+                        </div>
+
+                        <label for="miTelefono">Teléfono</label>
+                        <input id="miTelefono" type="tel" maxlength="30">
+
+                        <label for="miCumpleanos">Fecha de nacimiento (opcional)</label>
+                        <input id="miCumpleanos" type="date">
+
+                        <label for="miUsuario">Usuario</label>
+                        <input id="miUsuario" readonly>
+
+                        <label for="miSucursal">Sucursal asignada</label>
+                        <input id="miSucursal" readonly>
+
+                        <label for="miPuesto">Puesto</label>
+                        <input id="miPuesto" readonly>
+
+                        <p class="nota">
+                            Tu puesto, usuario y sucursal son asignados
+                            por administración.
+                        </p>
+
+                        <button type="submit" class="btn-principal">
+                            Guardar cambios
+                        </button>
+
+                        <p id="mensajeMiPerfil" role="status"></p>
+
+                    </form>
+
+                </article>
+
+            </section>
+
+            <footer class="footer">
+                Óptica AQUA · Aqualover Business · Uso interno
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- REGISTRAR CLIENTE -->
+
+    <dialog id="modalCliente">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="etiqueta">NUEVA MEMBRESÍA</span>
+                <h2>Registrar cliente VIP</h2>
+            </div>
+
+            <button id="cerrarModal" class="btn-icono" type="button"
+                aria-label="Cerrar">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <form id="formCliente">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="nombreCliente">Nombre</label>
+                    <input id="nombreCliente" required>
+                </div>
+
+                <div>
+                    <label for="apellidoCliente">Apellidos</label>
+                    <input id="apellidoCliente" required>
+                </div>
+
+            </div>
+
+            <label for="telefonoCliente">Teléfono</label>
+            <input id="telefonoCliente" type="tel" required>
+
+            <label for="correoCliente">Correo electrónico</label>
+            <input id="correoCliente" type="email" required>
+
+            <label for="sucursalCliente">Sucursal de registro</label>
+            <input id="sucursalCliente" readonly>
+
+            <p class="nota">
+                El cliente deberá activar su cuenta de acceso
+                después de registrar su membresía.
+            </p>
+
+            <button type="submit" class="btn-principal">
+                Registrar membresía
+            </button>
+
+            <p id="mensajeRegistro" role="status"></p>
+
+        </form>
+
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script src="supabase.js"></script>
+    <script src="colaborador.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+
+/* =========================================
+   AQUALOVER BUSINESS
+   PANEL DE COLABORADORES
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+/* BARRA SUPERIOR */
+
+#nombreSucursal {
+    color: #3b686f;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+#abrirPerfil {
+    cursor: pointer;
+}
+
+#puestoColaborador {
+    color: #858585;
+}
+
+/* FOTOGRAFÍA DE PERFIL */
+
+.perfil-icono {
+    overflow: hidden;
+}
+
+#fotoPerfilCabecera {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* BIENVENIDA DEL COLABORADOR */
+
+.bienvenida {
+    background: linear-gradient(
+        120deg,
+        #3b686f 0%,
+        #4d8587 100%
+    );
+}
+
+.bienvenida .etiqueta {
+    color: #c4eeea;
+}
+
+.bienvenida h1 {
+    line-height: 1.3;
+}
+
+/* INDICADORES */
+
+.indicador {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.indicador:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(59, 104, 111, 0.08);
+}
+
+/* PERFIL PERSONAL */
+
+.tarjeta-mi-perfil {
+    max-width: 750px;
+    margin-bottom: 30px;
+}
+
+.tarjeta-mi-perfil form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tarjeta-mi-perfil label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #3b686f;
+}
+
+.tarjeta-mi-perfil input:not([type="file"]) {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce7e5;
+    border-radius: 10px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.tarjeta-mi-perfil input:focus {
+    outline: 2px solid #9edbd3;
+    border-color: #3b686f;
+}
+
+.tarjeta-mi-perfil input[readonly],
+#sucursalCliente[readonly] {
+    background: #f0f5f4;
+    color: #687b7d;
+    cursor: not-allowed;
+}
+
+/* EDICIÓN DE FOTOGRAFÍA */
+
+.foto-edicion-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 15px;
+    margin-bottom: 15px;
+    background: #f3f8f7;
+    border-radius: 16px;
+    text-align: center;
+}
+
+#vistaFotoPerfil {
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    box-shadow: 0 5px 20px rgba(59, 104, 111, 0.15);
+}
+
+#archivoFotoPerfil {
+    max-width: 100%;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+#archivoFotoPerfil::file-selector-button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #3b686f;
+    color: #ffffff;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.foto-edicion-perfil small {
+    color: #858585;
+    font-size: 11px;
+}
+
+/* MENSAJES DEL SISTEMA */
+
+#mensajeMiPerfil,
+#mensajeRegistro,
+#estadoPanel {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#estadoPanel:empty,
+#mensajeMiPerfil:empty,
+#mensajeRegistro:empty {
+    display: none;
+}
+
+.mensaje-exito {
+    color: #008b75;
+}
+
+.mensaje-error {
+    color: #c94a4a;
+}
+
+/* TABLAS */
+
+.tabla-vacia {
+    padding: 35px 15px;
+    text-align: center;
+    color: #8a9999;
+    font-size: 13px;
+}
+
+/* BOTONES DESACTIVADOS */
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 768px) {
+
+    .tarjeta-mi-perfil {
+        max-width: 100%;
+    }
+
+    .tarjeta-mi-perfil .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bienvenida h1 {
+        font-size: 26px;
+    }
+
+    #nombreSucursal {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    #vistaFotoPerfil {
+        width: 95px;
+        height: 95px;
+    }
+
+    .foto-edicion-perfil {
+        padding: 20px 10px;
+    }
+
+}

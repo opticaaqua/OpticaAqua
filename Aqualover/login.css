@@ -1,0 +1,231 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --aqua: #3b686f;
+    --aqua-oscuro: #294d53;
+    --fondo: #edf7f6;
+    --blanco: #ffffff;
+    --texto: #333333;
+    --gris: #7b8b8d;
+}
+
+body {
+    font-family: "Montserrat", Arial, sans-serif;
+    background: linear-gradient(135deg, #edf7f6, #d7eae8);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+/* IDENTIDAD AQUA */
+
+.marca {
+    margin-bottom: 30px;
+    color: var(--aqua);
+}
+
+.marca h1 {
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: 12px;
+    padding-left: 12px;
+}
+
+.marca span {
+    font-size: 12px;
+    letter-spacing: 6px;
+    font-weight: 500;
+}
+
+/* TARJETA DE INICIO DE SESIÓN */
+
+.login-card {
+    background: var(--blanco);
+    padding: 35px 28px;
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(59, 104, 111, 0.12);
+}
+
+.login-card h2 {
+    color: var(--aqua);
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* CAMPOS DEL FORMULARIO */
+
+.campo {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--aqua);
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #d6e3e3;
+    border-radius: 12px;
+    background: #fafcfc;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--texto);
+    outline: none;
+    transition: 0.3s;
+}
+
+.campo input:focus {
+    border-color: var(--aqua);
+    box-shadow: 0 0 0 3px rgba(59, 104, 111, 0.1);
+}
+
+.campo input::placeholder {
+    color: #9baaaa;
+}
+
+/* RECUPERAR CONTRASEÑA */
+
+.recuperar {
+    display: block;
+    margin: 0 0 22px auto;
+    background: none;
+    border: none;
+    color: var(--aqua);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.recuperar:hover {
+    text-decoration: underline;
+}
+
+/* BOTONES */
+
+.btn-login,
+.btn-registro {
+    width: 100%;
+    padding: 15px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login {
+    background: var(--aqua);
+    color: var(--blanco);
+    border: 1px solid var(--aqua);
+}
+
+.btn-login:hover {
+    background: var(--aqua-oscuro);
+    border-color: var(--aqua-oscuro);
+}
+
+.btn-registro {
+    background: transparent;
+    color: var(--aqua);
+    border: 1px solid var(--aqua);
+}
+
+.btn-registro:hover {
+    background: var(--fondo);
+}
+
+/* ACTIVAR MEMBRESÍA */
+
+.separador {
+    height: 1px;
+    background: #e4eded;
+    margin: 25px 0;
+}
+
+.registro-texto {
+    font-size: 13px;
+    color: var(--gris);
+    margin-bottom: 15px;
+}
+
+/* MENSAJES */
+
+#mensaje {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#mensaje:not(:empty) {
+    margin-top: 15px;
+}
+
+/* VOLVER A BENEFICIOS */
+
+.volver {
+    display: inline-block;
+    margin-top: 25px;
+    text-decoration: none;
+    color: var(--aqua);
+    font-size: 13px;
+}
+
+.volver:hover {
+    text-decoration: underline;
+}
+
+footer {
+    margin-top: 25px;
+    color: var(--gris);
+    font-size: 11px;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 22px;
+    }
+
+    .marca h1 {
+        font-size: 40px;
+    }
+
+    .login-card h2 {
+        font-size: 23px;
+    }
+}
+.logo-aqua {
+    width: 240px;
+    max-width: 85%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}

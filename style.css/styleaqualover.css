@@ -372,3 +372,216 @@ body {
     }
 
 }
+
+/* =================================
+   CUENTA DEL CLIENTE AQUALOVER
+================================= */
+
+.encabezado-aqualover {
+    position: relative;
+}
+
+.cuenta-aqualover {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    z-index: 100;
+}
+
+.cuenta-aqualover [hidden] {
+    display: none !important;
+}
+
+.btn-cuenta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #3b686f;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-cuenta:hover {
+    background: #294d53;
+}
+
+.perfil-aqualover {
+    position: relative;
+}
+
+.menu-perfil {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 220px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+    text-align: left;
+}
+
+.menu-perfil .estado-membresia {
+    color: #009e8e;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 15px;
+}
+
+.menu-perfil button {
+    width: 100%;
+    background: #edf7f6;
+    color: #3b686f;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.menu-perfil button:hover {
+    background: #d7eae8;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .cuenta-aqualover {
+        position: relative;
+        top: auto;
+        right: auto;
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 20px;
+    }
+
+    .btn-cuenta {
+        padding: 10px 18px;
+        font-size: 12px;
+    }
+
+}
+
+/* =================================
+   SISTEMA DE CANJES AQUALOVER
+================================= */
+
+.btn-canjear {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px 20px;
+    background: #3b686f;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-canjear:hover:not(:disabled) {
+    background: #294d53;
+}
+
+.btn-canjear:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* BENEFICIO YA UTILIZADO */
+
+.tarjeta-beneficio.utilizado {
+    background: #eeeeee;
+    filter: grayscale(100%);
+    opacity: 0.75;
+}
+
+.tarjeta-beneficio.utilizado .btn-canjear {
+    background: #d5d5d5;
+    color: #666666;
+    opacity: 1;
+}
+
+/* FECHA DEL CANJE */
+
+.fecha-canje {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #777777;
+    text-align: center;
+}
+
+/* CORRECCIÓN DE ACCESOS AQUALOVER */
+
+.encabezado-aqualover {
+    position: relative;
+    padding-top: 110px;
+}
+
+.cuenta-aqualover {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    left: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    z-index: 100;
+}
+
+.cuenta-aqualover .btn-cuenta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 12px 20px;
+}
+
+.cuenta-aqualover [hidden] {
+    display: none !important;
+}
+
+#btnPanelAdmin {
+    background: #3b686f;
+    color: white;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+
+    .encabezado-aqualover {
+        padding-top: 25px;
+    }
+
+    .cuenta-aqualover {
+        position: relative;
+        top: auto;
+        right: auto;
+        justify-content: center;
+        margin-bottom: 25px;
+        gap: 10px;
+    }
+
+    .cuenta-aqualover .btn-cuenta {
+        font-size: 11px;
+        padding: 10px 15px;
+    }
+
+}
